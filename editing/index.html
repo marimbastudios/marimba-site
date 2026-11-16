@@ -250,7 +250,16 @@
       padding: 0 52px;
       animation: fadeUp 0.8s 0.2s ease both;
     }
+    .hero-banner-wrap { padding: 0 52px 48px; }
+    .hero-banner {
+      display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+      border: 1px solid var(--border-gold, rgba(196,168,106,0.15));
+      box-shadow: 0 0 60px rgba(98,72,204,0.18);
+    }
+    @media (max-width: 900px) { .hero-banner-wrap { padding: 0 24px 32px; } }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+    .tile.has-title .tile-info, .tile.has-title .tile-num { display: none; }
+    .tile.has-title .tile-overlay { background: linear-gradient(to top, rgba(8,6,14,0.35) 0%, transparent 40%); }
 
     .tile {
       position: relative; aspect-ratio: 16 / 9;
@@ -600,6 +609,13 @@
   </div>
 </section>
 
+<!-- ── HERO BANNER LOOP (16 Nov 2026) ── -->
+<div class="hero-banner-wrap">
+  <video class="hero-banner" autoplay muted loop playsinline preload="auto" poster="ed-hero-poster.jpg">
+    <source src="ed-hero.mp4" type="video/mp4">
+  </video>
+</div>
+
 <div class="portfolio-row">
   <div class="portfolio-eyebrow">
     <span>Our work</span>
@@ -611,8 +627,9 @@
 <section class="grid-section">
   <div class="grid">
 
-    <div class="tile" onclick="openModal('axQxalJN0A0','Corporate','Brand Film Edit')">
+    <div class="tile has-title" onclick="openModal('WY6jY8eKypw','Behind the Scenes','Brand Shoot BTS')">
       <span class="tile-num">01</span>
+      <video class="tile-thumb" autoplay muted loop playsinline preload="metadata"><source src="ed-bts.mp4" type="video/mp4"></video>
       <div class="tile-overlay"></div>
       <div class="play-btn">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="rgba(255,255,255,0.88)"/></svg>
@@ -621,14 +638,32 @@
         <svg viewBox="0 0 24 24" stroke-width="1.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>
       </div>
       <div class="tile-info">
-        <p class="tile-label">Corporate</p>
-        <h3 class="tile-title">Brand Film Edit</h3>
-        <p class="tile-desc">Raw footage from a client shoot, shaped into a coherent brand story. Colour graded, scored, and delivered for use across web and social.</p>
+        <p class="tile-label">Behind the Scenes</p>
+        <h3 class="tile-title">Brand Shoot BTS</h3>
+        <p class="tile-desc">A luxury champagne brand shoot, edited into a behind-the-scenes film. Colour graded, paced and delivered for web and social.</p>
       </div>
     </div>
 
-    <div class="tile" onclick="openModal('f7upXILovAw','Training','SOP & Process Video')">
+    <div class="tile has-title" onclick="openModal('h1NAF7z3vzU','Vertical','Vertical Edits')">
       <span class="tile-num">02</span>
+      <video class="tile-thumb" autoplay muted loop playsinline preload="metadata"><source src="ed-vertical.mp4" type="video/mp4"></video>
+      <div class="tile-overlay"></div>
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="rgba(255,255,255,0.88)"/></svg>
+      </div>
+      <div class="tile-arrow">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>
+      </div>
+      <div class="tile-info">
+        <p class="tile-label">Vertical</p>
+        <h3 class="tile-title">Vertical Edits</h3>
+        <p class="tile-desc">Event and lifestyle footage cut into fast vertical edits for Reels, TikTok and Shorts.</p>
+      </div>
+    </div>
+
+    <div class="tile has-title" onclick="openModal('f7upXILovAw','Training','SOP & Process Video')">
+      <span class="tile-num">03</span>
+      <video class="tile-thumb" autoplay muted loop playsinline preload="metadata"><source src="../talking-heads/th-03.mp4" type="video/mp4"></video>
       <div class="tile-overlay"></div>
       <div class="play-btn">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="rgba(255,255,255,0.88)"/></svg>
@@ -640,22 +675,6 @@
         <p class="tile-label">Training</p>
         <h3 class="tile-title">SOP &amp; Process Video</h3>
         <p class="tile-desc">Step-by-step training footage edited into a clean, navigable instructional video. Used daily to onboard and standardise teams without management input.</p>
-      </div>
-    </div>
-
-    <div class="tile" onclick="openModal('L3py8Fisp4o','Event','Coverage Film')">
-      <span class="tile-num">03</span>
-      <div class="tile-overlay"></div>
-      <div class="play-btn">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="rgba(255,255,255,0.88)"/></svg>
-      </div>
-      <div class="tile-arrow">
-        <svg viewBox="0 0 24 24" stroke-width="1.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>
-      </div>
-      <div class="tile-info">
-        <p class="tile-label">Event</p>
-        <h3 class="tile-title">Coverage Film</h3>
-        <p class="tile-desc">Multi-camera event footage edited into a 3–5 minute highlight film. The kind of video that makes next year's bookings easier to close.</p>
       </div>
     </div>
 
