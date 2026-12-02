@@ -541,6 +541,10 @@
   .tile.has-title .tile-info, .tile.has-title .tile-num { display: none; }
 .tile-thumb { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 
+    .banners-strip { max-width: 980px; margin: 0 auto; }
+    .banners-strip .grid { gap: 12px; }
+    .banners-strip .tile { border-radius: 12px; }
+    .banners-strip .tile-desc { display:none; }
     /* Featured before/after */
     .feat { padding: 64px 48px 24px; max-width: 1200px; margin: 0 auto; }
     .feat-head { display:flex; align-items:baseline; justify-content:space-between; gap:24px; margin-bottom:32px; flex-wrap:wrap; }
@@ -594,11 +598,11 @@
     <p class="hero-sub">Complex products don't sell with paragraphs. The human brain processes motion 60,000 times faster than text. If your audience doesn't grasp what you do in the first 10 seconds, they leave. Motion stops the scroll. Animation explains what words can't.</p>
     <div class="audience-tags">
       <span class="audience-label">We animate for</span>
-      <span class="audience-tag">SaaS Companies</span>
-      <span class="audience-tag">Tech Startups</span>
+      <span class="audience-tag">Coaches &amp; Consultants</span>
+      <span class="audience-tag">Speakers &amp; Experts</span>
+      <span class="audience-tag">Venues &amp; Events</span>
       <span class="audience-tag">Financial Services</span>
-      <span class="audience-tag">E-learning Platforms</span>
-      <span class="audience-tag">Marketing Agencies</span>
+      <span class="audience-tag">Brands &amp; Agencies</span>
       <span class="audience-tag">NGOs</span>
     </div>
   </div>
@@ -637,13 +641,13 @@
 
 <div class="portfolio-row">
   <div class="portfolio-eyebrow">
-    <span>Our work</span>
+    <span>Website banners</span>
     <div class="eyebrow-line"></div>
   </div>
-  <span class="portfolio-sub">Living banners &amp; loops</span>
+  <span class="portfolio-sub">5-second living banners for your website header</span>
 </div>
 
-<section class="grid-section">
+<section class="grid-section banners-strip">
   <div class="grid">
 
     <div class="tile has-title" onclick="openLoop('/editing/ed-hero.mp4','AI Motion','Hero Banner Loop')">
