@@ -247,7 +247,8 @@
       padding: 0 52px;
       animation: fadeUp 0.8s 0.2s ease both;
     }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; }
+    .tile-thumb { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 
     .tile {
       position: relative; aspect-ratio: 16 / 9;
@@ -596,51 +597,31 @@
 <section class="grid-section">
   <div class="grid">
 
-    <div class="tile" onclick="openModal('axQxalJN0A0','Commercial','Brand Campaign Film')">
+    <div class="tile" onclick="openModal('WY6jY8eKypw','On Set','The Eye On Set')">
       <span class="tile-num">01</span>
+      <video class="tile-thumb" autoplay muted loop playsinline preload="metadata"><source src="/editing/ed-bts.mp4" type="video/mp4"></video>
       <div class="tile-overlay"></div>
       <div class="play-btn">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="rgba(255,255,255,0.88)"/></svg>
       </div>
-      <div class="tile-arrow">
-        <svg viewBox="0 0 24 24" stroke-width="1.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>
-      </div>
       <div class="tile-info">
-        <p class="tile-label">Commercial</p>
-        <h3 class="tile-title">Brand Campaign Film</h3>
-        <p class="tile-desc">A fully produced commercial built from brief to delivery. Set design, lighting, direction, and post — all under one roof.</p>
+        <p class="tile-label">On Set</p>
+        <h3 class="tile-title">Luxury Brand Shoot</h3>
+        <p class="tile-desc">Models, crew, lighting and product on a live set for a luxury champagne brand. Directed, captured and finished in-house.</p>
       </div>
     </div>
 
-    <div class="tile" onclick="openModal('f7upXILovAw','Lifestyle','Fashion &amp; Product Shoot')">
+    <div class="tile" onclick="openModal('L3py8Fisp4o','Production','Miss Teen Universe South Africa 2024')">
       <span class="tile-num">02</span>
+      <img class="tile-thumb" src="https://i.ytimg.com/vi/L3py8Fisp4o/hqdefault.jpg" alt="Miss Teen Universe South Africa 2024" loading="lazy">
       <div class="tile-overlay"></div>
       <div class="play-btn">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="rgba(255,255,255,0.88)"/></svg>
       </div>
-      <div class="tile-arrow">
-        <svg viewBox="0 0 24 24" stroke-width="1.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>
-      </div>
       <div class="tile-info">
-        <p class="tile-label">Lifestyle</p>
-        <h3 class="tile-title">Fashion &amp; Product Shoot</h3>
-        <p class="tile-desc">Cinematic lifestyle content for fashion and beauty brands — built to perform on Instagram, e-commerce, and paid social.</p>
-      </div>
-    </div>
-
-    <div class="tile" onclick="openModal('L3py8Fisp4o','Documentary','Corporate Short Film')">
-      <span class="tile-num">03</span>
-      <div class="tile-overlay"></div>
-      <div class="play-btn">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="rgba(255,255,255,0.88)"/></svg>
-      </div>
-      <div class="tile-arrow">
-        <svg viewBox="0 0 24 24" stroke-width="1.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>
-      </div>
-      <div class="tile-info">
-        <p class="tile-label">Documentary</p>
-        <h3 class="tile-title">Corporate Short Film</h3>
-        <p class="tile-desc">A documentary-style brand story — the people, the purpose, and the proof. For brands that have earned a story worth telling.</p>
+        <p class="tile-label">Production</p>
+        <h3 class="tile-title">Miss Teen Universe SA 2024</h3>
+        <p class="tile-desc">A national pageant produced for screen: interviews, stage and atmosphere, cut into one cinematic story.</p>
       </div>
     </div>
 
