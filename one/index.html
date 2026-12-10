@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marimba One</title>
+<meta name="claude:search" content="Private preview page for Marimba One, a cinematic show network from Johannesburg. Visitors agree to a confidentiality notice, watch the network ident and a show teaser, browse the programme strands, and read an open call for story guests and coordinators. Black and white broadcast styling with one electric violet accent, like a TV channel homepage or programme guide.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Marimba One — private preview">
+<meta property="og:description" content="Cinematic shows from real South African lives. Shared privately.">
+<meta property="og:image" content="https://marimbastudios.co.za/one/assets/og.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/m1_mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed prestige broadcast
+   IDEA a TV network's homepage and programme guide: on-air bar, ident, tonight's show, strands
+   PICTURE the M1 ident, full-bleed, then the No Witness teaser as "now showing"
+   COLOUR obsidian #101012, porcelain #F4F2EE, silver #A5A5AA, one violet #7546E8
+   TYPE Manrope 800 for network voice, Instrument Serif for programme titles
+   LAYOUT laptop: bar, full-width ident with title in its corner, then split feature; phone: stacked */
+:root{color-scheme:dark;--bg:#101012;--panel:#18181b;--line:#29292E;--ink:#F4F2EE;--mute:#A5A5AA;--vio:#7546E8;--vio2:#9a78ff;--sans:'Manrope',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:var(--ink)}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:700 15px var(--sans);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#4a4a52}
+.btn:hover{border-color:var(--vio)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--vio2);outline-offset:3px}
+.label{font:700 13px var(--sans);color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vio);box-shadow:0 0 10px var(--vio);margin-right:8px;vertical-align:1px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 20%,#1d1538 0%,#101012 60%);display:grid;place-items:center;padding:20px;overflow:auto}
+#gate .card{max-width:540px;width:100%;background:#151518;border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,40px)}
+#gate svg{width:64px;height:auto}
+#gate h2{font:400 clamp(32px,5vw,44px) var(--serif);margin:18px 0 12px}
+#gate p{color:var(--mute);margin:0 0 12px}
+#gate label{display:flex;gap:12px;align-items:flex-start;margin:16px 0 20px;font-size:15px}
+#gate input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--vio);margin-top:2px}
+#gate input[type=text]{width:100%;min-height:46px;font:16px var(--sans);background:var(--bg);color:var(--ink);border:1px solid #3a3a42;border-radius:10px;padding:0 14px;margin-top:8px}
+#gate .btn[disabled]{opacity:.35;cursor:not-allowed}
+body.locked main,body.locked header{filter:blur(18px);pointer-events:none;user-select:none}
+
+/* on-air bar */
+header{position:sticky;top:0;z-index:40;background:rgba(16,16,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 16px var(--sans);letter-spacing:.02em}
+.logo svg{width:36px;height:auto}
+.bar nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{font:600 14px var(--sans);color:var(--mute);text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+.onair{font:700 13px var(--sans);color:var(--ink);border:1px solid #3a3a42;border-radius:999px;padding:6px 12px;white-space:nowrap}
+@media(max-width:760px){.bar nav{display:none}.onair{margin-left:auto}}
+
+/* ident hero */
+.ident{position:relative;background:#18181a;border-bottom:1px solid var(--line)}
+.ident video{width:100%;aspect-ratio:16/9;max-height:78svh;object-fit:contain;margin:0 auto}
+.ident .cap{position:absolute;left:max(5vw,16px);bottom:clamp(16px,3vw,36px);right:max(5vw,16px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;pointer-events:none}
+.ident .cap p{margin:0;max-width:46ch;color:var(--mute);font-size:15px}
+.ident .cap .label{color:var(--ink)}
+.mute{pointer-events:auto;background:rgba(0,0,0,.55);color:var(--ink);border:1px solid #3a3a42;border-radius:999px;min-height:40px;padding:0 16px;font:600 13px var(--sans);cursor:pointer}
+@media(max-width:600px){.ident .cap{position:static;padding:16px}}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center}
+.intro h1{font:400 clamp(40px,6vw,72px)/1.02 var(--serif)}
+.intro h1 i{color:var(--vio2)}
+.intro p{color:var(--mute);font-size:17px;margin:0 0 22px;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:8px}
+.stats div{padding:16px 0}.stats b{display:block;font:800 36px var(--sans);font-variant-numeric:tabular-nums}.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.intro{grid-template-columns:1fr}}
+
+/* now showing */
+.now{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.screen{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:9/16;background:#000;box-shadow:0 0 0 1px #000,0 30px 80px rgba(117,70,232,.16)}
+.screen video{width:100%;height:100%;object-fit:cover}
+.screen .tag{position:absolute;left:12px;top:12px;font:700 12px var(--sans);background:rgba(0,0,0,.65);padding:5px 10px;border-radius:999px}
+.strandtag{display:inline-flex;align-items:center;gap:10px;font:800 14px var(--sans);letter-spacing:.04em}
+.strandtag svg{width:30px;height:auto}
+.now h2{font:800 clamp(52px,8vw,104px)/.92 var(--sans);letter-spacing:-.03em;margin:18px 0 6px}
+.now h2 span{color:var(--vio)}
+.now .sub{font:400 26px var(--serif);margin:0 0 16px}
+.now p.desc{color:var(--mute);max-width:58ch;margin:0 0 24px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-bottom:28px}
+.facts div{border-top:1px solid var(--line);padding:12px 0}.facts b{display:block;font-weight:700}.facts span{color:var(--mute);font-size:15px}
+.stills{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.stills figure{flex:0 0 min(40%,170px);margin:0;scroll-snap-align:start}
+.stills img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid var(--line);filter:grayscale(1) contrast(1.05)}
+.stills figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:760px){.now{grid-template-columns:1fr}.screen{max-width:340px}}
+
+/* guide */
+.guide h2,.call h2{font:400 clamp(36px,5vw,56px) var(--serif);margin:10px 0 26px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.row .strandtag{font-size:15px}
+.row h3{font:400 30px var(--serif)}
+.row p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.status{font:700 13px var(--sans);padding:6px 12px;border-radius:999px;border:1px solid #3a3a42;white-space:nowrap}
+.status.live{border-color:var(--vio);color:var(--ink)}
+.row.locked h3{color:#6c6c74}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:8px}.status{justify-self:start}}
+
+/* call */
+.call .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.box h3{font:800 24px var(--sans);margin:12px 0 12px}
+.box ul{padding-left:18px;margin:0;color:var(--mute)}.box li{margin:7px 0}
+.roles{display:flex;flex-wrap:wrap;gap:8px}
+.roles span{font:600 13px var(--sans);padding:5px 12px;border-radius:999px;border:1px solid #3a3a42}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px;color:var(--mute)}
+.contact code{color:var(--ink);font:600 15px var(--sans)}
+@media(max-width:760px){.call .cols{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:40px max(5vw,16px) 56px;color:var(--mute);font-size:14px}
+footer .stamp{display:flex;align-items:center;gap:12px;color:var(--ink);font:800 16px var(--sans);margin-bottom:18px;flex-wrap:wrap}
+footer .stamp svg{width:34px;height:auto}
+footer .stamp em{font:400 22px var(--serif);color:var(--vio2);font-style:normal}
+footer p{max-width:82ch;margin:0 0 8px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="m1" viewBox="0 0 160 140"><polygon points="0,140 0,0 38,0 76,70 104,18 104,72 76,122 38,52 38,140" fill="#F4F2EE"/><polygon points="100,30 124,0 158,0 158,140 120,140 120,44" fill="#7546E8"/></symbol>
+</defs></svg>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="card">
+    <svg viewBox="0 0 160 140" aria-label="Marimba One"><use href="#m1"/></svg>
+    <h2 id="gt">Before you tune in</h2>
+    <p>This page holds unreleased work from Marimba One: footage, illustrations, formats and plans. It has been shared with you personally.</p>
+    <p>By entering you agree to keep it confidential: no screenshots, recordings, reposting or forwarding, and no making or pitching anything based on these shows or formats.</p>
+    <input type="text" id="gname" placeholder="Your full name" autocomplete="name" aria-label="Your full name">
+    <label><input type="checkbox" id="gok"> I agree to keep this confidential and understand the work belongs to Marimba One.</label>
+    <button class="btn" id="genter" disabled>Enter →</button>
+  </div>
+</div>
+
+<header><div class="bar">
+  <a class="logo" href="#top"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#m1"/></svg>MARIMBA ONE</a>
+  <nav aria-label="Sections"><a href="#now">Now showing</a><a href="#guide">Strands</a><a href="#call">Story Day</a></nav>
+  <span class="onair"><span class="dot"></span>Private preview</span>
+</div></header>
+
+<main id="top">
+<section class="ident">
+  <video id="idv" src="assets/m1_ident.mp4" poster="assets/m1_ident_poster.jpg" autoplay muted playsinline preload="auto" aria-label="Marimba One network ident"></video>
+  <div class="cap">
+    <div><div class="label"><span class="dot"></span>Network ident</div></div>
+    <button class="mute" id="replay">Replay ↺</button>
+  </div>
+</section>
+
+<section class="band"><div class="wrap intro">
+  <div>
+    <h1>Real South African lives, told like <i>cinema</i>.</h1>
+  </div>
+  <div>
+    <p>Marimba One is a home for original shows: true stories from the people who lived them, shot on our cameras and cut in our studio. This is a private look at what's in production.</p>
+    <a class="btn" href="#now">Watch the teaser →</a>
+    <div class="stats">
+      <div><b>3</b><span>strands</span></div>
+      <div><b>1</b><span>show in production</span></div>
+      <div><b>1</b><span>open call</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="now" style="padding-top:0"><div class="wrap now">
+  <div class="screen"><span class="tag"><span class="dot"></span>Teaser</span>
+    <video src="assets/nw_teaser.mp4" poster="assets/nw_frame_track.jpg" controls playsinline preload="metadata"></video>
+  </div>
+  <div>
+    <div class="label">Now showing on</div>
+    <div class="strandtag" style="margin-top:8px"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#m1"/></svg>ORIGINALS</div>
+    <h2>NO <span>WITNESS</span></h2>
+    <p class="sub">The Special Guest series</p>
+    <p class="desc">People from nightlife and entertainment (artists, bouncers, bartenders, DJs, promoters, club owners) tell one true story each, filmed against black and cut like an opened case file. No exaggeration: their real experience is the centre of every episode.</p>
+    <div class="facts">
+      <div><b>Format</b><span>One guest, one story · 8–15 min episodes</span></div>
+      <div><b>Look</b><span>Black and white, one violet light, illustrated beats</span></div>
+      <div><b>Pilot</b><span>Episode 01 shot · teaser cut</span></div>
+      <div><b>Next</b><span>Story Day shoots · season one</span></div>
+    </div>
+    <div class="stills" id="stills" tabindex="0" aria-label="Stills from No Witness">
+      <figure><img src="assets/4_ink_deadeye.jpg" alt="Ink illustration of a guest's eyes" loading="lazy"><figcaption>The dead eye</figcaption></figure>
+      <figure><img src="assets/nw_frame_subject.jpg" alt="Teaser frame with the subject file" loading="lazy"><figcaption>The subject file</figcaption></figure>
+      <figure><img src="assets/1_ink_club.jpg" alt="Ink illustration of a club at 2 AM" loading="lazy"><figcaption>2 AM, the club</figcaption></figure>
+      <figure><img src="assets/2_ink_smoke.jpg" alt="Ink illustration with smoke" loading="lazy"><figcaption>“You need some smoke”</figcaption></figure>
+      <figure><img src="assets/3_ink_bus.jpg" alt="Ink illustration of a bus leaving at night" loading="lazy"><figcaption>The bus leaves</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band guide" id="guide" style="background:#0c0c0e;border-block:1px solid var(--line)"><div class="wrap">
+  <div class="label">Programme strands</div>
+  <h2>Three strands. One network.</h2>
+  <div class="rows">
+    <div class="row">
+      <div class="strandtag"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#m1"/></svg>ORIGINALS</div>
+      <div><h3>No Witness</h3><p>Flagship true-story series. Guests, their words, our cinema.</p></div>
+      <span class="status live"><span class="dot"></span>In production</span>
+    </div>
+    <div class="row locked">
+      <div class="strandtag"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#m1"/></svg>INVESTIGATES</div>
+      <div><h3>Title withheld</h3><p>Documentary strand. Locked to selected producers.</p></div>
+      <span class="status">🔒 Coming 2027</span>
+    </div>
+    <div class="row locked">
+      <div class="strandtag"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#m1"/></svg>AFTER DARK</div>
+      <div><h3>Title withheld</h3><p>Late-night strand. In development, by invitation.</p></div>
+      <span class="status">🔒 In development</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="band call" id="call"><div class="wrap">
+  <div class="label">Open call</div>
+  <h2>Story Day</h2>
+  <div class="cols">
+    <div class="box">
+      <div class="roles"><span>Bouncers</span><span>Bartenders</span><span>DJs</span><span>Artists</span><span>Promoters</span><span>Club owners</span></div>
+      <h3>Tell your story</h3>
+      <ul>
+        <li>One shoot day in Johannesburg, about 30–40 minutes per guest.</li>
+        <li>You choose how you appear: face, silhouette or voice only.</li>
+        <li>You sign a release before we film, and you can stop at any time.</li>
+        <li>We check facts with you before anything airs. No venues or people named unless you agree.</li>
+        <li>Stories involving minors or open court cases can't be filmed.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="roles"><span>Coordinators</span></div>
+      <h3>Help us find the stories</h3>
+      <ul>
+        <li>You know the nightlife and entertainment world and the people in it.</li>
+        <li>You introduce guests, prepare them for the day and help run the set.</li>
+        <li>Paid per confirmed guest, on a written coordinator agreement.</li>
+        <li>Everything stays confidential until release.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="contact">The sign-up form opens soon. Until then, email <code>marimbastudiossa@gmail.com</code> with your name, role and city. <button class="btn ghost" id="copy">Copy email</button></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="stamp"><span style="font:400 22px var(--serif);color:var(--mute)">A</span><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#m1"/></svg>MARIMBA ONE <em>Original</em></div>
+  <p><b style="color:var(--ink)">Confidential.</b> Shared privately by Marimba One. All footage, illustrations, formats, titles and plans on this page belong to Marimba One and its contributors, used with signed consent. Not for redistribution.</p>
+  <p id="seen"></p>
+  <p>© 2026 Marimba One Studios · Johannesburg</p>
+</div></footer>
+
+<script>
+{
+  const b=document.body,g=document.getElementById('gate'),nm=document.getElementById('gname'),ok=document.getElementById('gok'),en=document.getElementById('genter'),v=document.getElementById('idv');
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('m1_ack')||'null')}catch(e){}
+  const open=a=>{g.style.display='none';b.classList.remove('locked');document.getElementById('seen').textContent='Viewed under confidentiality by '+a.name+' on '+a.date+'.';try{v.currentTime=0;v.play()}catch(e){}};
+  if(saved&&saved.name){open(saved)}else{b.classList.add('locked')}
+  const upd=()=>{en.disabled=!(ok.checked&&nm.value.trim().length>1)};
+  nm.addEventListener('input',upd);ok.addEventListener('change',upd);
+  en.addEventListener('click',()=>{const d=new Date();const a={name:nm.value.trim(),date:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};try{localStorage.setItem('m1_ack',JSON.stringify(a))}catch(e){}open(a)});
+  document.getElementById('replay').addEventListener('click',()=>{v.currentTime=0;v.play()});
+  const c=document.getElementById('copy');c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('marimbastudiossa@gmail.com');c.textContent='Copied'}catch(e){c.textContent='Select the email'}});
+}
+</script>
+</body>
+</html>
