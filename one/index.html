@@ -119,6 +119,9 @@ header{position:sticky;top:0;z-index:40;background:rgba(16,16,18,.92);backdrop-f
 .contact code{color:var(--ink);font:600 15px var(--sans)}
 @media(max-width:760px){.call .cols{grid-template-columns:1fr}}
 
+.demo{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;border:1px solid var(--vio);border-radius:12px;background:rgba(117,70,232,.10);font-size:14px;line-height:1.5;color:var(--ink)}
+.demo b{color:var(--vio2);white-space:nowrap}
+.demobar{background:var(--vio);color:#fff;text-align:center;font:600 13px var(--sans);padding:8px 16px}
 footer{border-top:1px solid var(--line);padding:40px max(5vw,16px) 56px;color:var(--mute);font-size:14px}
 footer .stamp{display:flex;align-items:center;gap:12px;color:var(--ink);font:800 16px var(--sans);margin-bottom:18px;flex-wrap:wrap}
 footer .stamp svg{width:34px;height:auto}
@@ -143,10 +146,11 @@ footer p{max-width:82ch;margin:0 0 8px}
   </div>
 </div>
 
+<div class="demobar">Demo preview · mock-ups showing the style of the shows · audio altered for copyright</div>
 <header><div class="bar">
   <a class="logo" href="#top"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#m1"/></svg>MARIMBA ONE</a>
   <nav aria-label="Sections"><a href="#now">Now showing</a><a href="#guide">Strands</a><a href="#call">Story Day</a></nav>
-  <span class="onair"><span class="dot"></span>Private preview</span>
+  <span class="onair"><span class="dot"></span>Demo preview</span>
 </div></header>
 
 <main id="top">
@@ -174,9 +178,10 @@ footer p{max-width:82ch;margin:0 0 8px}
 </div></section>
 
 <section class="band" id="now" style="padding-top:0"><div class="wrap now">
-  <div class="screen"><span class="tag"><span class="dot"></span>Teaser</span>
+  <div><div class="screen"><span class="tag"><span class="dot"></span>Demo teaser</span>
     <video src="/one/assets/nw_teaser.mp4" poster="/one/assets/nw_frame_track.jpg" controls playsinline preload="metadata"></video>
   </div>
+  <p class="demo"><b>Demo version.</b><span>This is a mock-up to show the style and format of the show. The sound has been deliberately altered for copyright reasons, so it is not the finished episode.</span></p></div>
   <div>
     <div class="label">Now showing on</div>
     <div class="strandtag" style="margin-top:8px"><svg viewBox="0 0 160 140" aria-hidden="true"><use href="#m1"/></svg>ORIGINALS</div>
