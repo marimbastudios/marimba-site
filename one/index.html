@@ -247,12 +247,12 @@ footer p{max-width:82ch;margin:0 0 8px}
       <ul>
         <li>You know the nightlife and entertainment world and the people in it.</li>
         <li>You introduce guests, prepare them for the day and help run the set.</li>
-        <li>Paid per confirmed guest, on a written coordinator agreement.</li>
+        <li>Credited on screen, and you share in what your guests' episodes earn, on a written agreement. We go through the details on a call.</li>
         <li>Everything stays confidential until release.</li>
       </ul>
     </div>
   </div>
-  <div class="contact">The sign-up form opens soon. Until then, email <code>marimbastudiossa@gmail.com</code> with your name, role and city. <button class="btn ghost" id="copy">Copy email</button></div>
+  <div class="contact">Interested? Tell the person who sent you this link, and they will set up a short call with Kuda.</div>
 </div></section>
 </main>
 
@@ -273,7 +273,6 @@ footer p{max-width:82ch;margin:0 0 8px}
   nm.addEventListener('input',upd);ok.addEventListener('change',upd);
   en.addEventListener('click',()=>{const d=new Date();const a={name:nm.value.trim(),date:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};try{localStorage.setItem('m1_ack',JSON.stringify(a))}catch(e){}open(a)});
   document.getElementById('replay').addEventListener('click',()=>{v.currentTime=0;v.play()});
-  const c=document.getElementById('copy');c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('marimbastudiossa@gmail.com');c.textContent='Copied'}catch(e){c.textContent='Select the email'}});
 }
 </script>
 </body>
