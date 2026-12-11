@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><title>Your story — Marimba One</title>
+<meta name="claude:search" content="A private invitation page for people with a true, personal story to tell on a filmed documentary-style show. It explains that the person controls how they appear, how the process works step by step, what the show will and will not do, and lists South African support lines. Quiet black and white design with a single violet accent, like a confidential casting call.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="/one/assets/m1_mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101012;--panel:#18181b;--line:#29292E;--ink:#F4F2EE;--mute:#A5A5AA;--vio:#7546E8;--vio2:#9a78ff;--sans:'Manrope',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:var(--vio2)}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.bar{display:flex;align-items:center;gap:14px;min-height:60px;padding-inline:max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:800 15px var(--sans);letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.logo svg{width:32px;height:auto}
+.tag{margin-left:auto;font:700 13px var(--sans);border:1px solid #3a3a42;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vio);box-shadow:0 0 10px var(--vio);margin-right:8px;vertical-align:1px}
+.label{font:700 13px var(--sans);color:var(--mute)}
+h1{font:400 clamp(44px,7vw,84px)/1 var(--serif)}
+h1 i{color:var(--vio2)}
+h2{font:400 clamp(32px,4.5vw,48px) var(--serif);margin:8px 0 22px}
+h3{font:800 19px var(--sans);margin:0 0 6px;letter-spacing:-.01em}
+p.lede{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:56ch;margin:22px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.box p{margin:0;color:var(--mute);font-size:16px}
+.num{font:800 14px var(--sans);color:var(--vio2);margin-bottom:10px}
+ul.plain{padding-left:20px;margin:0;color:var(--mute)}ul.plain li{margin:8px 0}
+.note{border:1px solid var(--vio);border-radius:14px;background:rgba(117,70,232,.1);padding:18px 20px}
+.note b{color:var(--vio2)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 15px var(--sans);text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #4a4a52}
+.btn:focus-visible{outline:2px solid var(--vio2);outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-size:16px}td{padding:12px 10px;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700;white-space:nowrap;padding-left:0}
+footer{border-top:1px solid var(--line);padding:32px max(5vw,16px) 48px;color:var(--mute);font-size:14px}
+@media(max-width:600px){td:first-child{white-space:normal}}
+</style>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+.screen{border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:9/16;max-height:72svh;background:#000;margin-inline:auto;box-shadow:0 30px 80px rgba(117,70,232,.16)}
+.screen video{width:100%;height:100%;object-fit:cover}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:14px}
+.steps li::before{counter-increment:s;content:counter(s);font:400 34px/1 var(--serif);color:var(--vio2)}
+.steps b{display:block}.steps span{color:var(--mute);font-size:16px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.screen{max-width:300px}}
+</style></head><body>
+<div class="bar"><a class="logo" href="#top"><svg viewBox="0 0 160 140" aria-hidden="true"><polygon points="0,140 0,0 38,0 76,70 104,18 104,72 76,122 38,52 38,140" fill="#F4F2EE"/><polygon points="100,30 124,0 158,0 158,140 120,140 120,44" fill="#7546E8"/></svg> MARIMBA ONE</a><span class="tag"><span class="dot"></span>Private invitation</span></div>
+<main id="top">
+<section class="band"><div class="wrap hero">
+<div>
+<div class="label">No Witness · The Special Guest series</div>
+<h1 style="margin-top:14px">Some stories are never said out loud. <i>Yours matters.</i></h1>
+<p class="lede">Someone who knows you sent you this page because they believe you've lived something worth hearing. Maybe you want to be heard. Maybe you want to set the record straight, or help someone who is where you once were. Whatever your reason, you decide how your story is told.</p>
+<p style="margin-top:26px"><a class="btn" href="#talk">I'd like to talk →</a> <a class="btn ghost" href="#how" style="margin-left:6px">How it works</a></p>
+</div>
+<div><div class="screen"><video src="/one/assets/nw_teaser.mp4" poster="/one/assets/nw_frame_track.jpg" controls playsinline preload="metadata"></video></div>
+<p class="label" style="text-align:center;margin-top:10px">Demo teaser: shows the style only. Sound altered for copyright.</p></div>
+</div></section>
+
+<section class="band" style="background:#0c0c0e;border-block:1px solid var(--line)"><div class="wrap">
+<div class="label">You are in control</div>
+<h2>Your story, your terms.</h2>
+<div class="grid">
+<div class="box"><h3>How you appear</h3><p>Face, silhouette, or voice only. Your real name, a first name, or none at all.</p></div>
+<div class="box"><h3>What you share</h3><p>You choose what to tell. Nothing is ever forced. You can stop at any time while we film.</p></div>
+<div class="box"><h3>Who is named</h3><p>We don't name other people or places unless you agree and it's safe and fair to do so.</p></div>
+<div class="box"><h3>Before it's released</h3><p>We go through the facts with you before anything is published.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+<div class="label">How it works</div>
+<h2>Five steps, at your pace.</h2>
+<ol class="steps">
+<li><div><b>A short private call</b><span>About 10 minutes with Kuda, the show's producer. You tell as much or as little as you like. Nothing is recorded.</span></div></li>
+<li><div><b>You decide</b><span>Take your time. If it doesn't feel right, that's the end of it, and nothing you shared goes anywhere.</span></div></li>
+<li><div><b>A simple agreement</b><span>If you go ahead, you sign a guest release that sets out how your appearance is used. Nothing is filmed before that.</span></div></li>
+<li><div><b>One sitting in our studio</b><span>About 30 to 40 minutes in Johannesburg, in a calm, private space.</span></div></li>
+<li><div><b>A fact check together</b><span>Before release we go through the facts with you. Guests also share in what their episode earns; we explain how on the call.</span></div></li>
+</ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+<div class="note"><b>If you are looking for justice.</b> A show can give your story a voice. It cannot replace a case. If a crime was committed against you, please report it to the police first (10111) and speak to a lawyer. We can't film stories that are part of an open court case.</div>
+<div class="note"><b>What we can and can't promise.</b> We will hide your face and change your voice if you ask. We can't promise that nobody who knows you will recognise your story, so we'll talk that through with you honestly before anything is filmed.</div>
+<div class="note"><b>Who this is for.</b> Adults (18 and over) telling a story that happened to them. No pressure, no cost to you.</div>
+</div></section>
+
+<section class="band" id="talk" style="background:#0c0c0e;border-block:1px solid var(--line)"><div class="wrap">
+<div class="label">Ready when you are</div>
+<h2>Let's talk.</h2>
+<p class="lede" style="margin-top:0">Tell the person who sent you this link that you'd like a call, or email us with your first name, how to reach you, and one line about your story.</p>
+<p style="margin-top:22px"><a class="btn" href="mailto:marimbastudiossa@gmail.com?subject=My%20story">Email Marimba One</a></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="label">If talking about this brings things up</div>
+<h2 style="font-size:clamp(28px,3.5vw,38px)">You don't have to carry it alone.</h2>
+<table>
+<tr><td>Emergency</td><td>10111 (police) · 112 from any mobile</td></tr>
+<tr><td>SADAG Suicide Crisis Helpline (24h)</td><td>0800 567 567</td></tr>
+<tr><td>Police &amp; Trauma Helpline (SADAG, 8am–8pm)</td><td>0800 20 50 26</td></tr>
+<tr><td>Gender-Based Violence Command Centre (24h)</td><td>0800 428 428</td></tr>
+<tr><td>LifeLine counselling</td><td>0861 322 322</td></tr>
+</table>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Marimba One is a brand of Marimba Studios (Pty) Ltd, Johannesburg. What you share with us before you agree to take part stays private and is used only to talk with you about the show.</p></div></footer>
+</body></html>
