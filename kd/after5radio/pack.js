@@ -21,6 +21,7 @@ const PACK = {
   "sec": 8.3,
   "wave": [6,6,6,16,16,100,86,42,73,6,38,100,78,8,43,59,63,9,34,60,29,27,66,74,51,6,41,19,12,13,31,67,78,49,34,15,9,6,17,22,16,92,28,51,100,98,35,82,36,9,61,94,88,66,22,6,25,90,59,37,20,6,7,6,6,19,17,6,27,31,6,36,43,44,7,8,6,6,6,44,48,64,50,33,27,20,8,6,6,6,6,6,6,6,6,6]
  },
+ "full": "Kudakwashe-Francis-Jnr-Full-interview.mp3",
  "answers": [
   {
    "q": "For people meeting you for the first time, who is Kudakwashe Francis Jnr when the cameras aren't rolling?",

@@ -71,13 +71,13 @@ dialog .btn{position:absolute;z-index:1;left:12px;top:12px;min-height:52px;backg
 <main>
 <section class="b" id="note"><div class="w"><h2>A note from our team</h2><div id="tx"></div></div></section>
 <section class="b" id="fm" hidden><div class="w"><video controls playsinline preload="metadata"></video><div><h2></h2><p></p><div id="fd" style="margin-top:22px"></div></div></div></section>
-<section class="b" id="an"><div class="w"><div class="hd"><div><h2>Your questions, answered</h2><p id="tot"></p></div><button class="btn" id="all">Play all</button></div><div id="list"></div></div></section>
+<section class="b" id="an"><div class="w"><div class="hd"><div><h2>Your questions, answered</h2><p id="tot"></p></div><div class="row" style="align-items:center;gap:12px 24px"><button class="btn f" id="all">Play the full interview</button><span id="fu"></span></div></div><div id="list"></div></div></section>
 <section class="b" id="ph" style="padding-top:0"><div class="w"><div class="hd"><div><h2>Pictures for your poster</h2><p>Open one to see it larger. Every download is the full-size file.</p></div><div class="seg" role="group" aria-label="Words on the pictures"><button id="ww" aria-pressed="true">With words</button><button id="wn" aria-pressed="false">Without words</button></div></div><div class="g"></div><h3>The three photos, clean</h3><div class="g c"></div></div></section>
 <section class="b" id="end"><div class="w"><h2>When your poster is ready</h2><p>Send us the poster with the air date and time, and Kuda will share it.</p><p id="un"></p><div class="row"><a class="btn f" target="_blank" rel="noopener" href="https://wa.me/27614353601">WhatsApp us</a></div></div></section>
 </main>
 <footer><div class="w">Kudakwashe Francis Jnr is represented by Marimba Studios. <a href="https://www.marimbastudios.co.za" target="_blank" rel="noopener">marimbastudios.co.za</a>, WhatsApp 061 435 3601</div></footer>
 <dialog id="dg" aria-label="Photo"><img id="di" alt=""><a class="btn" id="dd" download>Download</a><button id="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button id="pv" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="nx" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></dialog>
-<script src="pack.js?v=2"></script>
+<script src="pack.js?v=3"></script>
 <script>if(PACK.until&&Date.now()>new Date(PACK.until+'T23:59:59+02:00'))document.body.innerHTML='<main class="w" style="min-height:100svh;display:grid;align-content:center;justify-items:start;gap:22px"><h1>This page has closed.</h1><p style="max-width:44ch;margin:0">If you still need something from it, send us a message and we will help.</p><a class="btn f" href="https://wa.me/27614353601">WhatsApp us</a></main>';else{
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mm=s=>{s=Math.round(s);return(s/60|0)+':'+String(s%60).padStart(2,'0')};
 const ic='<span class="pl"><svg class="b1" viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg><svg class="b2" viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></span>';
@@ -85,13 +85,13 @@ const dl=(u,t)=>`<a class="dl" href="${e(u)}" download="${e(u)}"><svg viewBox="0
 $('cv').src=PACK.cover.src;$('cv').alt=PACK.cover.alt;$('ty').textContent=PACK.thanks;$('lead').textContent=PACK.lead;
 $('tx').innerHTML=PACK.letter.map(p=>`<p>${e(p)}</p>`).join('')+`<p id="sign">${e(PACK.sign)}</p>`;
 $('air').innerHTML=ic+`<span><b>Play your radio line</b><i>“${e(PACK.line.words)}”</i></span>`;
-$('tot').textContent=`${PACK.answers.length} answers, ${Math.round(PACK.answers.reduce((a,x)=>a+x.sec,0)/60)} minutes. Natural, in Kuda's own words, and free for you to cut.`;
+$('tot').textContent=`${PACK.answers.length} answers, ${Math.round(PACK.answers.reduce((a,x)=>a+x.sec,0)/60)} minutes. Natural, in Kuda's own words, and free for you to cut. Play or download the full interview in one go, with the radio line first, or take the answers one by one.`;
 $('list').innerHTML=PACK.answers.map((a,i)=>`<article class="a"><button data-i="${i}" aria-label="Play answer ${i+1}">${ic}</button><div><h3>${e(a.q)}</h3><p class="say">“${e(a.say)}”</p>${dl(a.audio,`Download answer ${i+1}`)}</div><div class="wv">${a.wave.map(h=>`<i style="height:${h}%"></i>`).join('')}<input type="range" id="s${i}" min="0" max="${a.sec}" step="1" value="0" aria-label="Position in answer ${i+1}"><b>${mm(a.sec)}</b></div></article>`).join('');
-if(PACK.until)$('un').textContent=`This page is open until ${new Date(PACK.until+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}, so please download what you need before then.`;$('ld').innerHTML=dl(PACK.line.audio,'Download the radio line');
+if(PACK.until)$('un').textContent=`This page is open until ${new Date(PACK.until+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}, so please download what you need before then.`;if(PACK.full)$('fu').innerHTML=dl(PACK.full,'Download the full interview');$('ld').innerHTML=dl(PACK.line.audio,'Download the radio line');
 if(PACK.film){const f=$('fm'),v=f.querySelector('video');f.hidden=false;f.querySelector('h2').textContent=PACK.film.title;f.querySelector('p').textContent=PACK.film.text;v.src=PACK.film.src;v.poster=PACK.film.poster;$('fd').innerHTML=dl(PACK.film.src,'Download the film');v.onplay=()=>au.pause()}
 // sound: one player, -1 is the radio line
 const au=new Audio();au.preload='none';let cur=null,run=false;const rows=[...document.querySelectorAll('.a')],box=i=>i<0?$('air'):rows[i],it=i=>i<0?PACK.line:PACK.answers[i];
-const paint=()=>{[$('air'),...rows].forEach(r=>r.classList.remove('on'));if(cur!==null&&!au.paused)box(cur).classList.add('on');$('all').textContent=run&&!au.paused?'Pause':'Play all'};
+const paint=()=>{[$('air'),...rows].forEach(r=>r.classList.remove('on'));if(cur!==null&&!au.paused)box(cur).classList.add('on');$('all').textContent=run&&!au.paused?'Pause':'Play the full interview'};
 const bars=(i,t)=>{if(i<0)return;const a=it(i),n=t/a.sec*a.wave.length;rows[i].querySelectorAll('.wv i').forEach((b,k)=>b.classList.toggle('d',k<n));$('s'+i).value=t;rows[i].querySelector('.wv b').textContent=mm(t?a.sec-t:a.sec)};
 const go=(i,at)=>{if(cur!==i){if(cur!==null)bars(cur,0);cur=i;au.src=it(i).audio}if(at!==undefined)seek(i,at);au.play().catch(()=>paint())};
 // jump inside an answer: if the host can't serve part of a file, load the whole file first
@@ -101,9 +101,9 @@ kept[i]??=fetch(it(i).audio).then(r=>r.blob()).then(b=>URL.createObjectURL(b));c
 const tap=i=>{run=false;cur===i&&!au.paused?au.pause():go(i)};
 $('air').onclick=()=>tap(-1);$('list').onclick=v=>{const b=v.target.closest('button');if(b)tap(+b.dataset.i)};
 rows.forEach((r,i)=>$('s'+i).oninput=v=>go(i,+v.target.value));
-$('all').onclick=()=>{if(run&&!au.paused)return au.pause();const s=run&&cur>=0&&cur!==null?cur:0;run=true;go(s)};
+$('all').onclick=()=>{if(run&&!au.paused)return au.pause();const s=run&&cur!==null?cur:-1;run=true;go(s)};
 au.onplay=()=>{document.querySelector('#fm video').pause();paint()};au.onpause=paint;au.ontimeupdate=()=>{if(cur!==null)bars(cur,au.currentTime)};
-au.onended=()=>{bars(cur,0);if(run&&cur>=0&&cur<rows.length-1)go(cur+1);else{run=false;paint()}};
+au.onended=()=>{bars(cur,0);if(run&&cur<rows.length-1)go(cur+1);else{run=false;paint()}};
 // pictures
 const L=PACK.pictures,G=document.querySelector('.g');let at=0,mode='words';
 const draw=()=>{G.innerHTML=L.map((p,k)=>`<div><button data-p="${k}" aria-label="Open ${e(p.title)}"><img src="${e(p[mode])}-small.jpg" alt="${e(p.title+'. '+p.alt)}"></button>${dl(p[mode]+'.jpg','Download')}</div>`).join('');$('ww').setAttribute('aria-pressed',mode==='words');$('wn').setAttribute('aria-pressed',mode==='plain')};draw();
