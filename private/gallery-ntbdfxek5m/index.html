@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your photos by Marimba Studios</title>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Some days deserve to stay. Open your private gallery.">
+<meta property="og:title" content="Your photos by Marimba Studios">
+<meta property="og:description" content="Some days deserve to stay. Open your private gallery.">
+<meta property="og:image" content="https://www.marimbastudios.co.za/private/gallery-preview.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#0e0d14;--card:#1a1823;--line:#322e42;--ink:#ede9e3;--soft:#b5afbd;--brand:#6248cc;--key:#a78bf0;--glow:#1d1638;--ava1:#a48cff;--ava2:#6248cc;--ava3:#34238a}
+/* One look per kind of shoot. The brand stays; only the accent and the glow change. */
+[data-look=evening]{--key:#f3b45f;--glow:#241a2e}
+[data-look=studio]{--key:#cdb475;--glow:#25211f}
+[data-look=events]{--key:#d392c5;--glow:#2a1830}
+[data-look=corporate]{--key:#d2b971;--glow:#1b1c33}
+[data-look=luxury]{--key:#f4c35b;--glow:#241d10}
+/* Ava's outfits through the year */
+[data-ava=valentine]{--ava1:#f0a3c4;--ava2:#c4688a;--ava3:#6e2a47}
+[data-ava=newyear]{--ava1:#f0d79a;--ava2:#c4a86a;--ava3:#6b5527}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(48px,13vw,84px)}h2{font-size:clamp(38px,9.500vw,58px)}
+p{margin:0}img{display:block;max-width:100%}
+button,a.btn,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+.btn{min-height:50px;padding:12px 24px;border-radius:3px;background:var(--brand);color:#fff;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn.line{background:none;border:1px solid var(--line);color:var(--ink)}
+:focus-visible{outline:2px solid var(--key);outline-offset:3px}
+svg{display:block}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(18px,4vw)}
+#top{position:absolute;z-index:3;inset:0 0 auto;padding-block:20px}
+#top .wrap{display:flex;align-items:center;gap:11px}
+#top svg{width:32px;height:32px}
+#top b{font:400 17px "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;text-transform:uppercase}
+#hero{position:relative;min-height:min(calc(100svh - 74px),860px);display:flex;align-items:flex-end;background:var(--glow);overflow:hidden}
+#hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e0d14a6,#0e0d1400 18%,#0e0d1400 40%,#0e0d14d9 68%,var(--bg) 96%)}
+#hero .wrap{position:relative;z-index:2;width:100%;margin-block:auto 0;padding-block:30px 66px;display:grid;gap:16px;justify-items:start}
+#lead{max-width:34ch;font-size:18px}
+.set{padding-block:clamp(48px,8vw,96px) 0}
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:18px;row-gap:10px;padding-bottom:20px}
+.head p{grid-column:1/-1;color:var(--soft);max-width:52ch}
+.num{font:300 clamp(38px,9.500vw,58px)/1.04 "Cormorant Garamond",Georgia,serif;color:var(--key);white-space:nowrap;font-variant-numeric:lining-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-auto-flow:dense}
+.pic{position:relative;aspect-ratio:2/3;background:var(--card);overflow:hidden}
+.pic>button:first-child{position:absolute;inset:0;width:100%;height:100%}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .5s}
+.pic.big{grid-column:span 2;aspect-ratio:4/5}
+.like{position:absolute;right:8px;bottom:8px;width:52px;height:52px;border-radius:50%;background:#0e0d14b8;display:grid;place-items:center;color:var(--ink)}
+.like svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.like[aria-pressed=true]{background:var(--key);color:#17121f}.like[aria-pressed=true] svg{fill:currentColor}
+.like.pop svg{animation:pop .42s}@keyframes pop{40%{transform:scale(1.45)}}
+#choose .grid{grid-template-columns:repeat(3,minmax(0,1fr))}#choose .like{width:44px;height:44px;right:5px;bottom:5px}#choose .like svg{width:21px;height:21px}
+#sum{font-variant-numeric:lining-nums;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-top:22px;font:300 clamp(27px,6.500vw,38px)/1.2 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+#sum b{font-weight:400;color:var(--key)}
+#send{margin-top:clamp(56px,9vw,110px);background:var(--glow);padding-block:clamp(48px,8vw,90px)}
+#send .wrap{display:grid;gap:18px;justify-items:start}
+#mine{display:flex;flex-wrap:wrap;gap:5px}#mine img{width:58px;height:87px;object-fit:cover;object-position:50% 20%}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft);border:1px solid var(--line);padding:16px 18px;width:100%;max-width:620px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.off{background:none;border:1px solid var(--line);color:var(--soft);pointer-events:none}
+footer{padding-block:40px;color:var(--soft)}footer a{color:var(--ink)}#bye{font:italic 300 clamp(26px,6.500vw,36px)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink);padding-bottom:12px;text-wrap:balance}
+/* bottom bar and Ava */
+#bar{position:fixed;z-index:20;inset:auto 0 0;background:#15131d;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:74px}
+#likes{font-size:17px}#likes b{font:400 30px/1 "Cormorant Garamond",Georgia,serif;color:var(--key);margin-right:7px;font-variant-numeric:lining-nums}
+#ava{position:absolute;left:0;bottom:100%;width:46px;height:52px;transition:transform 1.100s cubic-bezier(.45,.05,.4,1)}
+#ava svg{width:46px;height:52px;overflow:visible}
+#ava .body{transform-origin:23px 46px}
+#ava .foot{transform-box:fill-box;transform-origin:50% 0}
+#ava.walk .f1{animation:step .3s infinite alternate}#ava.walk .f2{animation:step .3s -.300s infinite alternate-reverse}
+#ava.walk .body{animation:sway .3s infinite alternate}
+@keyframes step{from{transform:translateX(-3px)}to{transform:translate(3px,-3px)}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#ava.hop .body{animation:hop .62s}
+@keyframes hop{0%{transform:scale(1.12,.86)}40%{transform:translateY(-22px) scale(.94,1.08)}78%{transform:scale(1.1,.9)}}
+#ava.peek .body{animation:peek .8s}@keyframes peek{0%{transform:translateY(46px)}60%{transform:translateY(-7px)}}
+#look{transition:transform .25s}#open{transform-origin:23px 23px;animation:blink 4.600s infinite}@keyframes blink{0%,95%,100%{transform:none}97.500%{transform:scaleY(.08)}}
+#smile{display:none}#ava.happy #smile{display:block}#ava.happy #open{display:none}
+.hat{display:none}[data-ava=newyear] .hat.ny,[data-ava=valentine] .hat.lv{display:block}
+#say{position:absolute;left:0;bottom:calc(100% + 60px);background:var(--ink);color:#17121f;padding:7px 14px;border-radius:16px;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}#say.on{opacity:1}
+/* big view */
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#08070c;color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.vt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px}
+.ic{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#stage{position:relative;touch-action:pan-y pinch-zoom}#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#stage .ic{position:absolute;top:50%;margin-top:-24px;background:#0e0d14b8}#prev{left:8px}#next{right:8px}
+.vb{padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;max-width:620px;width:100%;margin:auto}
+.vb .row{flex-wrap:nowrap}.vb .btn{flex:1;padding-inline:10px}#vlike svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+#vlike[aria-pressed=true]{background:var(--key);color:#17121f}#vlike[aria-pressed=true] svg{fill:currentColor}
+textarea{width:100%;min-height:52px;height:52px;border-radius:3px;border:1px solid var(--line);background:var(--card);padding:12px 14px;font-size:16px;resize:vertical}textarea::placeholder{color:var(--soft);opacity:1}
+@media(min-width:760px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.pic.big{grid-row:span 2;aspect-ratio:auto}.pic.big.right{grid-column:3/5}
+ #choose .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #hero>img{left:auto;right:0;width:62%}#hero::after{background:linear-gradient(90deg,var(--glow) 38%,#0e0d1400 68%),linear-gradient(#0e0d1400 80%,var(--bg))}
+ #hero .wrap{padding-block:0 13vh}h1{max-width:10ch}
+}
+@media(hover:hover){.pic:hover img{transform:scale(1.025)}.btn:hover{filter:brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-look="evening" data-ava="brand">
+<header id="top"><div class="wrap"><svg viewBox="0 0 30 30" fill="none" stroke="#a78bf0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V8l10 7.500L25 8v14"/><path d="M15 15.500V22" opacity=".6"/></svg><b>Marimba Studios</b></div></header>
+<section id="hero"><img alt="" id="heroimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><div class="wrap"><h1 id="h1">Some days deserve to stay</h1><p id="lead"></p><a class="btn" href="#edited">Relive the day</a></div></section>
+
+<main>
+<section class="set wrap" id="edited"><div class="head"><h2 id="eh">Edited</h2><span class="num" id="en"></span><p id="ep">The moments we couldn't wait to show you. Tap one to see it big, and tap the heart when it feels like you.</p></div><div class="grid"></div></section>
+<section class="set wrap" id="choose"><div class="head"><h2>Unedited selection</h2><span class="num" id="cn"></span><p id="cp">There's more of you in here, straight from the camera. Like the ones you want to keep, and we'll finish them for you.</p></div><div class="grid"></div><p id="sum"></p></section>
+</main>
+
+<section id="send"><div class="wrap"><h2 id="sh">These are the ones that stay</h2><p id="sp"></p><div id="mine"></div><div id="msg"></div>
+<div class="row"><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/27614353601">Send on WhatsApp</a><button class="btn line" id="copy">Copy instead</button></div>
+<p id="told" role="status"></p></div></section>
+<footer class="wrap"><p id="bye">Thank you for making this day with us.</p>Photographed and edited by Marimba Studios, Johannesburg. <a href="https://www.marimbastudios.co.za" target="_blank" rel="noopener">marimbastudios.co.za</a></footer>
+
+<div id="bar"><span id="say" aria-hidden="true"></span><button id="ava" aria-label="Say hello"><svg viewBox="0 0 46 52" aria-hidden="true"><defs><radialGradient id="skin" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="var(--ava1)"/><stop offset=".55" stop-color="var(--ava2)"/><stop offset="1" stop-color="var(--ava3)"/></radialGradient></defs>
+<ellipse cx="23" cy="50.500" rx="14" ry="1.800" fill="#000" opacity=".45"/><g class="body"><ellipse class="foot f1" cx="16" cy="47.500" rx="5" ry="3.200" fill="var(--ava3)"/><ellipse class="foot f2" cx="30" cy="47.500" rx="5" ry="3.200" fill="var(--ava3)"/><circle cx="23" cy="25" r="21" fill="url(#skin)"/><ellipse cx="15" cy="11.500" rx="5.500" ry="3" fill="#fff" opacity=".38" transform="rotate(-32 15 11.500)"/>
+<g id="open"><ellipse cx="16" cy="23" rx="5.400" ry="6.600" fill="#f6f2ec"/><ellipse cx="30" cy="23" rx="5.400" ry="6.600" fill="#f6f2ec"/><g id="look"><circle cx="16" cy="23.500" r="2.900" fill="#17121f"/><circle cx="30" cy="23.500" r="2.900" fill="#17121f"/><circle cx="17" cy="22.300" r=".9" fill="#fff"/><circle cx="31" cy="22.300" r=".9" fill="#fff"/></g></g>
+<g id="smile" fill="none" stroke="#f6f2ec" stroke-width="2.800" stroke-linecap="round"><path d="M11.500 24.500q4.500-7 9 0M25.500 24.500q4.500-7 9 0M19 32q4 4 8 0"/></g>
+<path class="hat ny" d="M14 7L24-9l8 15z" fill="#6248cc"/><path class="hat lv" d="M36 3c-3-4-8 0-5 4l5 5 5-5c3-4-2-8-5-4z" fill="#f6d3e0"/></g></svg></button>
+<div class="wrap"><span id="likes" role="status"></span><a class="btn" id="go" href="#send">Send my likes</a></div></div>
+
+<dialog id="view" aria-label="Photo"><div class="vt"><span id="vc"></span><button class="ic" id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="stage"><img id="vi" alt=""><button class="ic" id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ic" id="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="vb"><div class="row"><button class="btn line" id="was">See the original</button><button class="btn" id="vlike" aria-pressed="false"></button></div><textarea id="words" maxlength="240" aria-label="Ask for a change" placeholder="Want something changed? Say it here."></textarea></div></dialog>
+
+<script>
+{
+const BASE='/private/gallery-ntbdfxek5m/',BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';let WHO='',ROUND='1',FINAL=false,KEY='',F={};
+/* The photos are locked. The key is the part of the link after the #. */
+const WORD=decodeURIComponent(location.hash.slice(1)).trim();let lockKey;
+const unlock=async f=>{lockKey??=crypto.subtle.digest('SHA-256',new TextEncoder().encode(WORD)).then(b=>crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']));
+ const r=await fetch(BASE+f);if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},await lockKey,b.subarray(12))};
+const got={},photo=f=>got[f]??=unlock(F[f]).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))).catch(e=>{delete got[f];throw e});
+const put=(i,f)=>{i.dataset.f=f;return photo(f).then(u=>{if(i.dataset.f===f)i.src=u}).catch(()=>{})};
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);put(e.target,e.target.dataset.f)}}),{rootMargin:'700px 0px'});
+const later=(i,f)=>{i.dataset.f=f;near.observe(i);return i};
+addEventListener('hashchange',()=>location.reload());
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView()}});
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.300S3.300 15 3.300 8.900A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.700 2.400C20.700 15 12 20.300 12 20.300z"/></svg>';
+let P=[],at=0,S={v:{},t:{}},orig=false;
+const merge=o=>{for(const k of['v','t'])if(o&&typeof o[k]==='object')Object.assign(S[k],o[k])};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const src=p=>p.n+(p.e?'-edit.jpg':'-shot.jpg'),liked=e=>P.filter(p=>S.v[p.n]&&(e===undefined||!!p.e===e)),said=p=>(S.t[p.n]||'').trim();
+
+function totals(){
+ const a=liked(true),b=liked(false),n=a.length+b.length,ns=P.filter(said),any=n||ns.length;
+ const m=['Hi KD, here are my likes!',''].concat(a.length?[(FINAL?'I love (':'Edited, I love (')+a.length+'): '+a.map(p=>p.n).join(', ')]:[],b.length?['Please edit ('+b.length+'): '+b.map(p=>p.n).join(', ')]:[],ns.length?['','Changes:',...ns.map(p=>p.n+': '+said(p))]:[],['','['+WHO+', '+(FINAL?'final':'round '+ROUND)+']']).join('\n');
+ $('msg').textContent=m;$('msg').hidden=!any;$('wa').href='https://wa.me/27614353601?text='+encodeURIComponent(m);
+ for(const i of['wa','copy','go'])$(i).classList.toggle('off',!any);
+ $('likes').replaceChildren(el('b',{textContent:n}),n===1?'like':'likes');
+ $('sp').textContent=any?'This goes straight to KD at Marimba Studios. You can keep changing it until you send it.':'Tap the heart on at least one photo first.';
+ $('mine').replaceChildren(...liked().map(p=>later(el('img',{src:BLANK,alt:'Photo '+p.n}),src(p))));
+}
+function paint(p){for(const b of document.querySelectorAll('.like[data-n="'+p.n+'"]')){b.setAttribute('aria-pressed',!!S.v[p.n]);b.setAttribute('aria-label',(S.v[p.n]?'Unlike':'Like')+' photo '+p.n)}
+ if(P[at]===p){$('vlike').setAttribute('aria-pressed',!!S.v[p.n]);$('vlike').innerHTML=HEART+(S.v[p.n]?'Liked':'Like')}}
+function like(p,b){if(S.v[p.n])delete S.v[p.n];else{S.v[p.n]=1;say(LINES[spoke++%LINES.length]);ava('happy',1500);ava('hop',620);b?.classList.add('pop');setTimeout(()=>b?.classList.remove('pop'),450)}keep();paint(p);totals()}
+
+/* Big pictures land so that every row closes, whatever the number of photos. */
+function bigs(n){const s=new Set,r=n%5;let full=Math.floor(n/5);if(r===1&&full)full--;for(let i=0;i<full;i++)s.add(i*5);if(r===1&&full>=0&&n>5){s.add(n-2);s.add(n-1)}if(r===2){s.add(n-2);s.add(n-1)}return s}
+function build(){
+ const ed=P.filter(p=>p.e),un=P.filter(p=>!p.e);P=[...ed,...un];
+ for(const[id,l]of[['edited',ed],['choose',un]]){const B=id==='edited'?bigs(l.length):new Set;let k=0;
+  $(id).querySelector('.grid').append(...l.map((p,i)=>{const f=el('div',{className:'pic'+(B.has(i)?' big'+(k++%2&&l[i+1]&&!B.has(i+1)&&!B.has(i-1)?' right':''):'')}),o=el('button',{ariaLabel:'Open photo '+p.n},later(el('img',{src:BLANK,alt:'Photo '+p.n+', '+p.s,decoding:'async'}),src(p))),h=el('button',{className:'like'});
+   h.dataset.n=p.n;h.innerHTML=HEART;o.onclick=()=>open(P.indexOf(p));h.onclick=()=>like(p,h);f.append(o,h);return f}))}
+ $('en').textContent=ed.length;$('cn').textContent=un.length+' to choose';$('choose').hidden=!un.length;
+ $('sum').replaceChildren(el('span',{textContent:ed.length+' edited + '+un.length+' to choose ='}),el('b',{textContent:P.length+' photos'}));
+ $('lead').textContent='We laughed, we shot, we made memories. '+(FINAL?'All '+ed.length+' are finished, and they are yours.':un.length?ed.length+' are edited, and '+un.length+' more are waiting for you.':ed.length+' are edited, just for you.');
+ if(FINAL){$('eh').textContent='Your final photos'}
+ P.forEach(paint);totals();
+}
+function show(i){at=(i+P.length)%P.length;orig=false;const p=P[at];$('vi').src=BLANK;put($('vi'),src(p));$('vi').alt='Photo '+p.n;$('vc').textContent=(p.e?'Edited':'Unedited')+', photo '+p.n;$('was').hidden=!p.e;$('was').style.display=p.e?'':'none';$('was').textContent='See the original';$('words').value=S.t[p.n]||'';paint(p);
+ for(const d of[1,-1]){const q=P[(at+d+P.length)%P.length];photo(src(q)).catch(()=>{})}}
+function open(i){show(i);$('view').showModal();document.documentElement.style.overflow='hidden'}
+$('view').onclose=()=>{document.documentElement.style.overflow='';ava('peek',800)};
+$('shut').onclick=()=>$('view').close();$('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);
+$('vlike').onclick=()=>like(P[at]);$('was').onclick=()=>{orig=!orig;put($('vi'),orig?P[at].n+'-shot.jpg':src(P[at]));$('was').textContent=orig?'See the edit':'See the original'};
+$('words').oninput=e=>{S.t[P[at].n]=e.target.value;keep();totals()};
+$('view').onkeydown=e=>{if(e.target===$('words'))return;if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)};
+let sx=null,sy=0;$('stage').addEventListener('touchstart',e=>{sx=e.touches.length===1?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(t.clientY-sy)*1.500)show(at+(dx<0?1:-1));sx=null});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('told').textContent='Copied. Paste it into your chat with KD.'}catch(e){getSelection().selectAllChildren($('msg'));$('told').textContent='Your list is selected. Press and hold it to copy.'}};
+
+/* Ava walks along the bar as you move through the page, and looks where you go. */
+const A=$('ava'),T={};let x=0,last=scrollY,wait,rest;
+function ava(c,ms){A.classList.remove(c);void A.offsetWidth;A.classList.add(c);clearTimeout(T[c]);T[c]=setTimeout(()=>A.classList.remove(c),ms)}
+/* What Ava says when they like a photo. Keep it short, warm and true for any photo. */
+const LINES=['That one is so you.','Good eye.','That one stays.','Oh, I love that one.'];let spoke=0;
+function say(w){const s=$('say');s.textContent=w;s.style.left=Math.max(8,Math.min(innerWidth-s.offsetWidth-20,x+23-s.offsetWidth/2))+'px';s.classList.add('on');clearTimeout(T.say);T.say=setTimeout(()=>s.classList.remove('on'),1900)}
+const eyes=(a,b)=>$('look').style.transform='translate('+a+'px,'+b+'px)';
+function walk(to){to=Math.max(8,Math.min(innerWidth-54,to));if(Math.abs(to-x)<6)return;eyes(to>x?2.200:-2.200,0);x=to;A.style.transform='translateX('+x+'px)';if(!calm)ava('walk',1100);clearTimeout(rest);rest=setTimeout(()=>eyes(0,0),1300)}
+const along=()=>14+(innerWidth-76)*Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
+addEventListener('scroll',()=>{const d=scrollY-last;last=scrollY;if(Math.abs(d)>2)eyes(0,d>0?2.600:-2.600);clearTimeout(wait);wait=setTimeout(()=>walk(along()),120)},{passive:true});
+addEventListener('resize',()=>walk(along()));
+A.onclick=()=>{say('Hello, I am Ava.');ava('happy',1500);ava('hop',620)};
+if(!calm)setInterval(()=>{if(!document.hidden&&!$('view').open&&!A.classList.contains('walk'))walk(along()+(Math.random()-.5)*140)},5200);
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&scrollY>40)ava('peek',800)}),{threshold:0,rootMargin:'-45% 0px -50% 0px'});for(const i of['choose','send'])seen.observe($(i));
+x=0;walk(along());
+
+const stop=w=>{$('lead').textContent=w;document.querySelector('#hero .btn').style.display='none';for(const i of['edited','choose','send','bar'])$(i).style.display='none'};
+(async()=>{
+ if(!WORD)return stop('This link is missing its last part. Please open the full link we sent you.');
+ let d;try{d=JSON.parse(new TextDecoder().decode(await unlock('list.bin')))}catch(e){return stop(e?.name==='OperationError'?'This link is not complete. Please open the full link we sent you.':'The photos did not load. Check your internet, then open the link again.')}
+ WHO=d.who;ROUND=d.round;FINAL=ROUND==='final';KEY='likes-'+WHO+'-'+ROUND;P=d.P;F=d.F;
+ try{merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+ put($('heroimg'),d.hero);build();
+})();
+}
+</script>
+</body>
+</html>
