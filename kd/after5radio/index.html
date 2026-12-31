@@ -77,18 +77,18 @@ dialog .btn{position:absolute;z-index:1;left:12px;top:12px;min-height:52px;backg
 </main>
 <footer><div class="w">Kudakwashe Francis Jnr is represented by Marimba Studios. <a href="https://www.marimbastudios.co.za" target="_blank" rel="noopener">marimbastudios.co.za</a>, WhatsApp 061 435 3601</div></footer>
 <dialog id="dg" aria-label="Photo"><img id="di" alt=""><a class="btn" id="dd" download>Download</a><button id="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button id="pv" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="nx" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></dialog>
-<script src="pack.js"></script>
+<script src="pack.js?v=2"></script>
 <script>if(PACK.until&&Date.now()>new Date(PACK.until+'T23:59:59+02:00'))document.body.innerHTML='<main class="w" style="min-height:100svh;display:grid;align-content:center;justify-items:start;gap:22px"><h1>This page has closed.</h1><p style="max-width:44ch;margin:0">If you still need something from it, send us a message and we will help.</p><a class="btn f" href="https://wa.me/27614353601">WhatsApp us</a></main>';else{
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mm=s=>{s=Math.round(s);return(s/60|0)+':'+String(s%60).padStart(2,'0')};
 const ic='<span class="pl"><svg class="b1" viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg><svg class="b2" viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></span>';
-const dl=(u,n,t)=>`<a class="dl" href="${e(u)}" download="${e(n)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M5 8.5l5 5 5-5M3 17.5h14"/></svg>${e(t)}</a>`;
+const dl=(u,t)=>`<a class="dl" href="${e(u)}" download="${e(u)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M5 8.5l5 5 5-5M3 17.5h14"/></svg>${e(t)}</a>`;
 $('cv').src=PACK.cover.src;$('cv').alt=PACK.cover.alt;$('ty').textContent=PACK.thanks;$('lead').textContent=PACK.lead;
 $('tx').innerHTML=PACK.letter.map(p=>`<p>${e(p)}</p>`).join('')+`<p id="sign">${e(PACK.sign)}</p>`;
 $('air').innerHTML=ic+`<span><b>Play your radio line</b><i>“${e(PACK.line.words)}”</i></span>`;
 $('tot').textContent=`${PACK.answers.length} answers, ${Math.round(PACK.answers.reduce((a,x)=>a+x.sec,0)/60)} minutes. Natural, in Kuda's own words, and free for you to cut.`;
-$('list').innerHTML=PACK.answers.map((a,i)=>`<article class="a"><button data-i="${i}" aria-label="Play answer ${i+1}">${ic}</button><div><h3>${e(a.q)}</h3><p class="say">“${e(a.say)}”</p>${dl(a.audio,a.save,`Download answer ${i+1}`)}</div><div class="wv">${a.wave.map(h=>`<i style="height:${h}%"></i>`).join('')}<input type="range" id="s${i}" min="0" max="${a.sec}" step="1" value="0" aria-label="Position in answer ${i+1}"><b>${mm(a.sec)}</b></div></article>`).join('');
-if(PACK.until)$('un').textContent=`This page is open until ${new Date(PACK.until+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}, so please download what you need before then.`;$('ld').innerHTML=dl(PACK.line.audio,PACK.line.save,'Download the radio line');
-if(PACK.film){const f=$('fm'),v=f.querySelector('video');f.hidden=false;f.querySelector('h2').textContent=PACK.film.title;f.querySelector('p').textContent=PACK.film.text;v.src=PACK.film.src;v.poster=PACK.film.poster;$('fd').innerHTML=dl(PACK.film.src,PACK.film.save,'Download the film');v.onplay=()=>au.pause()}
+$('list').innerHTML=PACK.answers.map((a,i)=>`<article class="a"><button data-i="${i}" aria-label="Play answer ${i+1}">${ic}</button><div><h3>${e(a.q)}</h3><p class="say">“${e(a.say)}”</p>${dl(a.audio,`Download answer ${i+1}`)}</div><div class="wv">${a.wave.map(h=>`<i style="height:${h}%"></i>`).join('')}<input type="range" id="s${i}" min="0" max="${a.sec}" step="1" value="0" aria-label="Position in answer ${i+1}"><b>${mm(a.sec)}</b></div></article>`).join('');
+if(PACK.until)$('un').textContent=`This page is open until ${new Date(PACK.until+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}, so please download what you need before then.`;$('ld').innerHTML=dl(PACK.line.audio,'Download the radio line');
+if(PACK.film){const f=$('fm'),v=f.querySelector('video');f.hidden=false;f.querySelector('h2').textContent=PACK.film.title;f.querySelector('p').textContent=PACK.film.text;v.src=PACK.film.src;v.poster=PACK.film.poster;$('fd').innerHTML=dl(PACK.film.src,'Download the film');v.onplay=()=>au.pause()}
 // sound: one player, -1 is the radio line
 const au=new Audio();au.preload='none';let cur=null,run=false;const rows=[...document.querySelectorAll('.a')],box=i=>i<0?$('air'):rows[i],it=i=>i<0?PACK.line:PACK.answers[i];
 const paint=()=>{[$('air'),...rows].forEach(r=>r.classList.remove('on'));if(cur!==null&&!au.paused)box(cur).classList.add('on');$('all').textContent=run&&!au.paused?'Pause':'Play all'};
@@ -106,11 +106,10 @@ au.onplay=()=>{document.querySelector('#fm video').pause();paint()};au.onpause=p
 au.onended=()=>{bars(cur,0);if(run&&cur>=0&&cur<rows.length-1)go(cur+1);else{run=false;paint()}};
 // pictures
 const L=PACK.pictures,G=document.querySelector('.g');let at=0,mode='words';
-const nm=p=>`Kudakwashe Francis Jnr - ${p.title}${p.file?'':mode==='words'?' (with words)':' (no words)'}.jpg`;
-const draw=()=>{G.innerHTML=L.map((p,k)=>`<div><button data-p="${k}" aria-label="Open ${e(p.title)}"><img src="${e(p[mode])}.jpg" alt="${e(p.title+'. '+p.alt)}"></button>${dl(p[mode]+'-full.jpg',nm(p),'Download')}</div>`).join('');$('ww').setAttribute('aria-pressed',mode==='words');$('wn').setAttribute('aria-pressed',mode==='plain')};draw();
+const draw=()=>{G.innerHTML=L.map((p,k)=>`<div><button data-p="${k}" aria-label="Open ${e(p.title)}"><img src="${e(p[mode])}-small.jpg" alt="${e(p.title+'. '+p.alt)}"></button>${dl(p[mode]+'.jpg','Download')}</div>`).join('');$('ww').setAttribute('aria-pressed',mode==='words');$('wn').setAttribute('aria-pressed',mode==='plain')};draw();
 $('ww').onclick=()=>{mode='words';draw()};$('wn').onclick=()=>{mode='plain';draw()};
-const C=PACK.photos,GC=document.querySelector('.g.c');GC.innerHTML=C.map((p,k)=>`<div><button data-p="${L.length+k}" aria-label="Open ${e(p.title)}"><img src="${e(p.file)}.jpg" alt="${e(p.title+'. '+p.alt)}"></button>${dl(p.file+'-full.jpg',nm(p),'Download')}</div>`).join('');
-const show=n=>{const t=L.length+C.length;at=(n+t)%t;const p=L[at]||C[at-L.length];$('di').src=(p.file||p[mode])+'-full.jpg';$('di').alt=p.alt;$('dd').href=$('di').src;$('dd').download=nm(p)};
+const C=PACK.photos,GC=document.querySelector('.g.c');GC.innerHTML=C.map((p,k)=>`<div><button data-p="${L.length+k}" aria-label="Open ${e(p.title)}"><img src="${e(p.file)}-small.jpg" alt="${e(p.title+'. '+p.alt)}"></button>${dl(p.file+'.jpg','Download')}</div>`).join('');
+const show=n=>{const t=L.length+C.length;at=(n+t)%t;const p=L[at]||C[at-L.length];$('di').src=(p.file||p[mode])+'.jpg';$('di').alt=p.alt;$('dd').href=$('di').src;$('dd').download=''};
 G.onclick=GC.onclick=v=>{const b=v.target.closest('button');if(b){show(+b.dataset.p);$('dg').showModal()}};
 $('x').onclick=()=>$('dg').close();$('pv').onclick=()=>show(at-1);$('nx').onclick=()=>show(at+1);$('dg').onkeydown=v=>{if(v.key==='ArrowLeft')show(at-1);if(v.key==='ArrowRight')show(at+1)};
 }</script></body></html>
